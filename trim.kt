@@ -40,7 +40,7 @@ fun Char.isMyWhitespace():Boolean{
 
 fun main(){
 
-    val name="   ankit   "
+    val name="bhookhad   "
 
     println("Name is : ${name.myTrim()}")
 }
