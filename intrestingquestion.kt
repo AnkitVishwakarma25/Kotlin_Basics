@@ -53,24 +53,66 @@
 // }
 
 
-class Engine{
+// class Engine{
 
-    fun start(){
+//     fun start(){
 
-        println("Engine Started")
+//         println("Engine Started")
 
+//     }
+// }
+
+// class Car(private val engine: Engine){
+
+//     fun run(){
+//         engine.start()
+//     }
+// }
+// fun main(){
+
+//     val eng=Engine()
+//     val car=Car(eng)
+//     car.run()
+// }
+
+
+
+interface Engine {
+    fun start()
+}
+
+class PetrolEngine : Engine {
+    override fun start() {
+        println("Petrol Engine Started")
     }
 }
 
-class Car(private val engine: Engine){
+class ElectricEngine : Engine {
+    override fun start() {
+        println("Electric Engine Started")
+    }
+}
 
-    fun run(){
+class Car(private val engine: Engine) {
+
+    fun run() {
         engine.start()
     }
 }
-fun main(){
 
-    val eng=Engine()
-    val car=Car(eng)
+fun main() {
+
+    val engine = ElectricEngine()
+    val car = Car(engine)
+
     car.run()
 }
+
+
+/*
+
+The above program is demonstration of dependency injections where the class Car is not creating its own
+engine it is provided by outside
+
+and Car class never know which engine object is provided by main 
+ */
